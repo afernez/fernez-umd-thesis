@@ -1,0 +1,118 @@
+\chapter{Signal extraction fit}\label{chap:fit}
+
+% Source correspondence: fit: Signal extraction fit
+\begin{itemize}
+\item TODO
+\item Follow Yipeng's templates, shape variations, control fits, and signal fits. Make efficiency conventions and parameter transfer explicit.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-ANA-2020-056,LHCb-ANA-2016-059,BayesUnfold,LHCb-PAPER-2018-050,Cranmer:2012sba}. Further suggested reading: \cite{Cranmer,LHCb-PAPER-2022-039,SunThesis2023}.
+\end{itemize}
+
+\section{Fit observables, binning, and likelihood}\label{outline:fit-1}
+
+% Source correspondence: fit: Shape variations in the fit
+\begin{itemize}
+\item TODO
+\item Define all fit channels and the three-dimensional binning, including boundaries, overflow handling, and empty bins.
+\item Write the extended binned Poisson likelihood and the nuisance-parameter constraints; state the treatment of weighted finite simulation statistics.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{Cranmer:2012sba}. Further suggested reading: \cite{Cranmer,BarlowBeeston}.
+\end{itemize}
+
+\section{Fit templates and component normalizations}\label{outline:fit-2}
+
+% Source correspondence: fit: Fit templates
+\begin{itemize}
+\item TODO
+\item Provide a component table for both reconstructed channels and all control skims.
+\item Distinguish fitted yields, physics parameters, efficiencies, fixed ratios, and external branching-fraction inputs.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-ANA-2016-059,BayesUnfold,LHCb-ANA-2020-056,LHCb-PAPER-2018-050}. Further suggested reading: \cite{LHCb-PAPER-2022-039,SunThesis2023}.
+\end{itemize}
+
+\subsection{Signal, normalization, and channel crossfeed}\label{outline:fit-3}
+
+% Source correspondence: fit: Normalization, Signal
+\begin{itemize}
+\item TODO
+\item Define the simultaneous ratio parameterization and efficiency relations for the neutral and vector charm channels.
+\item Show how prompt-muon and tau-mode contributions feed across channels; provide a dimensional and normalization check.
+\item \textbf{References in Yipeng:} No explicit external citations in the corresponding subsection(s); see the parent discussion and the supporting reading below. Further suggested reading: \cite{Hammer,SunThesis2023,tau-BFs}.
+\end{itemize}
+
+\subsection{Excited-charm backgrounds}\label{outline:fit-4}
+
+% Source correspondence: fit: Feed down of $B \rightarrow D^{**}\ellm\neulb$ modes, Feed down of $B \rightarrow D_H^{**}(\rightarrow D^{(*)}\pi\pi)\mun\neumb$ modes, Feed down of $\Bsb \rightarrow \DststS\mun\neumb$ modes
+\begin{itemize}
+\item TODO
+\item Describe the lightest excited states, higher-mass contributions, and strange-charm feed down.
+\item State nominal mixtures, isospin assumptions, free shape parameters, and the sources of rate constraints.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-ANA-2020-056,LHCb-PAPER-2018-050}. Further suggested reading: \cite{Bernlochner_2018,Scora_1995,D_mesons_2013,SunThesis2023}.
+\end{itemize}
+
+\subsection{Double-charm backgrounds}\label{outline:fit-5}
+
+% Source correspondence: fit: Double-charm ($DDX$) backgrounds
+\begin{itemize}
+\item TODO
+\item List the physically distinct double-charm sources, additional particles, and relative mixture assumptions.
+\item Describe Dalitz-inspired and resonance-mixture deformations and which control samples constrain them.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-ANA-2020-056}. Further suggested reading: \cite{LHCb-PAPER-2022-039,SunThesis2023}.
+\end{itemize}
+
+\subsection{Misidentified-muon backgrounds}\label{outline:fit-6}
+
+% Source correspondence: fit: Muon misID backgrounds
+\begin{itemize}
+\item TODO
+\item Describe fake-muon data, species fractions, PID response matrices, iterative unfolding, and transfer weights.
+\item Treat decay-in-flight changes to reconstructed kinematics separately from efficiency changes; explain subtraction of genuine muons and sample overlap.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-ANA-2016-059,BayesUnfold}. Further suggested reading: \cite{SunThesis2023}.
+\item \textbf{Yipeng's supporting unfolding appendix:} \cite{LHCb-ANA-2016-059,BayesUnfold,Cowan_1998,StatisticalMethods,doi:10.1142/S0217751X20501456}. Distinguish the original unfolding paper, the statistical treatment of weighted species fractions, and uncertainty propagation.
+\end{itemize}
+
+\subsection{Combinatorial backgrounds}\label{outline:fit-7}
+
+% Source correspondence: fit: Combinatorial backgrounds
+\begin{itemize}
+\item TODO
+\item Define the wrong-sign or sideband source and each transfer correction; explain why it represents the nominal sample.
+\item Test residual physics contamination and alternative shapes in the fitted variables; do not import charmonium-specific background categories.
+\item \textbf{References in Yipeng:} No explicit external citations in the corresponding subsection(s); see the parent discussion and the supporting reading below. Further suggested reading: \cite{LHCb-PAPER-2022-039,SunThesis2023}.
+\end{itemize}
+
+\section{Shape variations and nuisance parameters}\label{outline:fit-8}
+
+% Source correspondence: fit: Shape variations in the fit, Form factor uncertainties, Data-driven Dalitz-inspired deformations to $DDX$ model, \Kstar weight up/down in $DDX$ templates, Data-driven phenomenological deformation of $D_H^{**}$ model, Effect of kaon, pion decay-in-flight in muon misID template
+\begin{itemize}
+\item TODO
+\item Specify form-factor, double-charm, higher excited-charm, and decay-in-flight template variations.
+\item Explain interpolation, positivity, correlations, and the meaning of a unit nuisance shift.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{Cranmer:2012sba}. Further suggested reading: \cite{Cranmer,Hammer,SunThesis2023}.
+\end{itemize}
+
+\section{Control fits and transfer to the signal fit}\label{outline:fit-9}
+
+% Source correspondence: fit: Signal extraction fit
+\begin{itemize}
+\item TODO
+\item State which background parameters are measured in control skims and which are fixed or constrained afterwards.
+\item Specify the transferred central values, widths, covariance, and treatment of parameter correlations; ensure the actual code agrees with the written prescription.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-ANA-2020-056}. Further suggested reading: \cite{Cranmer,SunThesis2023}.
+\end{itemize}
+
+\section{Fit validation}\label{outline:fit-10}
+
+\begin{itemize}
+\item TODO
+\item Document convergence, multiple starting points, parameter boundaries, correlations, and sensitivity to binning.
+\item Use closure and pseudoexperiments to assess bias, pulls, coverage, and nuisance recovery; distinguish goodness of fit from optimizer status.
+\item \textbf{Sources to consider:} \cite{Cranmer,BarlowBeeston,SunThesis2023}.
+\end{itemize}
+
+\section{Fit results and analysis status}\label{outline:fit-11}
+
+% Source correspondence: fit: Fit results
+\begin{itemize}
+\item TODO
+\item Present validated control and signal projections, residuals, fitted yields, and efficiency-corrected ratios only at the permitted analysis stage.
+\item If blinded or incomplete, give validation and sensitivity results with an explicit list of unresolved effects; do not treat Yipeng's historical discrepancy as a current finding.
+\item \textbf{References in Yipeng:} No explicit external citations in the corresponding subsection(s); see the parent discussion and the supporting reading below. Further suggested reading: \cite{LHCb-PAPER-2022-039,SunThesis2023}.
+\end{itemize}

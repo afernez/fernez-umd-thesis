@@ -1,0 +1,66 @@
+\chapter{Emulation of detector responses in simulation}\label{chap:emu}
+% some of outline by alex
+\begin{itemize}
+\item Retain Yipeng's trigger/PID sections
+\item Overview of tracker-only MC (referencing detector diagram) and associated improvements, along with reference to systematics section where simulated sample size systematic is defined and run1 systematic was used to determined needed MC stats, motivating PIDCalib for PID info and emulation for trigger info
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-INT-2019-025,LHCb-DP-2019-001,Chen:2016:XST:2939672.2939785,LHCb-PUB-2014-039,LHCb-DP-2012-003}. Further suggested reading: \cite{SunThesis2023}.
+\end{itemize}
+
+\section{Trigger emulation}\label{outline:wtrg}
+% some of outline by alex
+\begin{itemize}
+\item Explain why tracker-only simulation needs emulation and define whether each stage produces a weight or a discrete decision.
+\item Show the conditioning of successive efficiencies and the combination of overlapping trigger routes.
+\item Define the TIS-only, TOS-only, and overlap efficiencies and construct the selected OR without double counting.
+\item Show validation for each category and the OR; explain how occupancy and SPD selection are measured and propagated, without assuming independence unless tested.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-DP-2019-001,LHCb-INT-2019-025,Chen:2016:XST:2939672.2939785,LHCb-PUB-2014-039}.
+\end{itemize}
+
+\subsection{Correction of MC SPD Activity}\label{subsection:nspd}
+% outline by alex
+\begin{itemize}
+\item TODO
+\end{itemize}
+
+\subsection{L0Hadron TOS on the neutral charm candidate}\label{outline:mc-emulation-2}
+% Source correspondence: mc-emulation: Emulation of L0Hadron TOS
+\begin{itemize}
+\item TODO
+\item Describe association between daughter tracks, calorimeter clusters, and the candidate-relative hardware decision.
+\item Document the model inputs, training sample and matching categories; validate efficiency shapes and threshold behavior in independent full simulation.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-DP-2019-001,LHCb-INT-2019-025,Chen:2016:XST:2939672.2939785}. Further suggested reading: \cite{SunThesis2023}.
+\end{itemize}
+
+\subsection{L0Global TIS on the charm--muon candidate}\label{outline:mc-emulation-3}
+% Source correspondence: mc-emulation: Emulation of L0Global TIS
+\begin{itemize}
+\item TODO
+\item Describe the data-driven TISTOS measurement in the charmonium-kaon sample, mass fits, background subtraction, and momentum binning.
+\item Document closure in untriggered full simulation, portability to semileptonic modes, and the conditioning on the SPD requirement.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-PUB-2014-039,LHCb-INT-2019-025}. Further suggested reading: \cite{splot,SunThesis2023}.
+\end{itemize}
+
+\subsection{Assessment of Trigger Overlap}\label{subsection:trig_and}
+% outline by alex
+\begin{itemize}
+\item Show some tests of trigger independence assumption
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-INT-2019-025}. Further suggested reading: \cite{LHCb-PUB-2014-039,LHCb-DP-2019-001,SunThesis2023}.
+\end{itemize}
+
+\subsection{HLT1 and HLT2}\label{outline:mc-emulation-5}
+% Source correspondence: mc-emulation: Emulation of \texttt{Hlt1TrackMVA} and \texttt{Hlt1TwoTrackMVA}, Emulation of \texttt{Hlt2XcMuXForTauB2XcMu}
+\begin{itemize}
+\item TODO
+\item Describe emulation of track and two-track selections, relevant efficiencies, and the treatment of the dedicated semileptonic HLT2 line.
+\item Identify any online/offline reconstruction correction, year dependence, and trigger correlations; replace Yipeng's historical constants with current validation.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-INT-2019-025}. Further suggested reading: \cite{LHCb-DP-2019-001,SunThesis2023}.
+\end{itemize}
+
+\section{Particle identification emulation}\label{outline:mc-emulation-6}
+% Source correspondence: mc-emulation: Particle identification emulation
+\begin{itemize}
+\item TODO
+\item Describe calibration samples, binning or density-estimation variables, and how PID distributions or selection probabilities are assigned.
+\item Validate occupancy dependence, correlations among PID observables, limited calibration coverage, and the consistency with later PID selection.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-DP-2012-003}. Further suggested reading: \cite{SunThesis2023}.
+\end{itemize}

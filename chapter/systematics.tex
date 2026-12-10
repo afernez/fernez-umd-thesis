@@ -1,0 +1,76 @@
+\chapter{Systematic uncertainties}\label{chap:systematics}
+
+% Source correspondence: systematics: Systematic uncertainties
+\begin{itemize}
+\item TODO
+\item Retain Yipeng's source-by-source structure, with a common prescription for how each effect propagates to both ratios and their covariance.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-PAPER-2022-039,BayesUnfold,LHCb-ANA-2020-056,Cal__2019}. Further suggested reading: \cite{SunThesis2023}.
+\end{itemize}
+
+\section{Evaluation strategy and uncertainty bookkeeping}\label{outline:systematics-1}
+
+\begin{itemize}
+\item TODO
+\item Define the nominal statistical uncertainty, constrained nuisances, explicit refit variations, and finite-simulation treatment.
+\item Explain how correlations are retained and avoid double counting an effect included in both nuisance profiling and separate variations.
+\item \textbf{Sources to consider:} \cite{Cranmer,BarlowBeeston,SunThesis2023}.
+\end{itemize}
+
+\section{Semileptonic form factors and excited-charm rates}\label{outline:systematics-2}
+
+% Source correspondence: systematics: $B \rightarrow (\Dz|\Dstar|\Dstst)\ellm\neulb$ form factors, $B \rightarrow D^{**}\taum\neutb$ background, $B \rightarrow D^{(*)} D^{**}_s (\rightarrow \tau\neutb) X$ background
+\begin{itemize}
+\item TODO
+\item Propagate correlated ground-state and excited-charm coefficients, model truncation, and poorly known tau-to-muon rate relations.
+\item Explain the variation or toy prescription and which parameters are fixed or refitted in each evaluation.
+\item \textbf{References in Yipeng:} No explicit external citations in the corresponding subsection(s); see the parent discussion and the supporting reading below. Further suggested reading: \cite{Bernlochner_2018,Bazavov_2021,Hammer,PhysRevD.94.094008}.
+\end{itemize}
+
+\section{Control-sample and background-model uncertainties}\label{outline:systematics-3}
+
+% Source correspondence: systematics: Control sample shape parameters, $DD$ model dependence, Combinatorial background shapes
+\begin{itemize}
+\item TODO
+\item Propagate control-fit parameter uncertainties, double-charm mixture changes, higher excited-charm shape variations, and combinatorial transfer alternatives.
+\item If decomposing a covariance into subsets, give the mathematical prescription and verify positive semidefiniteness before generating toys.
+\item \textbf{References in Yipeng:} No explicit external citations in the corresponding subsection(s); see the parent discussion and the supporting reading below. Further suggested reading: \cite{Cranmer,SunThesis2023}.
+\end{itemize}
+
+\section{Muon misidentification}\label{outline:systematics-4}
+
+% Source correspondence: systematics: \muon misID decay-in-flight correction, \muon misID unfolding algorithm
+\begin{itemize}
+\item TODO
+\item Evaluate calibration statistics, species response, unfolding regularization or iteration, and decay-in-flight modeling.
+\item Use closure tests to motivate the assigned uncertainty and report correlations between the two reconstructed channels.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{BayesUnfold}. Further suggested reading: \cite{LHCb-DP-2012-003,SunThesis2023}.
+\end{itemize}
+
+\section{Trigger, PID, tracking, and simulation corrections}\label{outline:systematics-5}
+
+% Source correspondence: systematics: Vertex resolution correction, Data/MC corrections
+\begin{itemize}
+\item TODO
+\item Evaluate calibration statistics and transfer assumptions for trigger and PID emulation, tracking, production, occupancy, final reweighting, and vertex resolution.
+\item Distinguish shape changes from efficiency changes and use validated alternative corrections or closure discrepancies to define variations.
+\item \textbf{References in Yipeng:} No explicit external citations in the corresponding subsection(s); see the parent discussion and the supporting reading below. Further suggested reading: \cite{LHCb-PUB-2014-039,LHCb-DP-2013-002,LHCb-DP-2012-003,SunThesis2023}.
+\end{itemize}
+
+\section{External inputs and additional corrections}\label{outline:systematics-6}
+
+% Source correspondence: systematics: Coulomb correction to $\mathcal{R}(\Dstarp)$ vs. $\mathcal{R}(\Dstarz)$
+\begin{itemize}
+\item TODO
+\item Identify branching fractions and other external inputs that survive in the measured ratios.
+\item Assess the relevance of radiative or Coulomb corrections and isospin assumptions using the actual channel definition; state when a dedicated uncertainty is unnecessary.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-ANA-2020-056,Cal__2019}. Further suggested reading: \cite{LHCb-PAPER-2022-039,tau-BFs}.
+\end{itemize}
+
+\section{Combined uncertainty and correlation}\label{outline:systematics-7}
+
+\begin{itemize}
+\item TODO
+\item Provide source-by-source changes in both ratios, their correlation, and the final statistical/systematic covariance.
+\item State outstanding evaluations explicitly if the analysis is unfinished; label sensitivity estimates and provisional entries.
+\item \textbf{Sources to consider:} \cite{HFLAV:2022pwe,SunThesis2023}.
+\end{itemize}

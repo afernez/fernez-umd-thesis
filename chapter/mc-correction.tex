@@ -1,0 +1,61 @@
+\chapter{Correction and validation of simulation}\label{chap:mc-correction}
+% Source correspondence: mc-correction: Correction and validation of the MC simulation
+\begin{itemize}
+\item TODO
+\item Use Yipeng's order: form factors, tracking and production corrections, fitted cocktail, final reweighting, and vertex resolution.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{Hammer,Bernlochner_2018,LHCb-PUB-2011-025,LHCb-DP-2013-002,splot,LHCb-ANA-2020-056}. Further suggested reading: \cite{SunThesis2023}.
+\end{itemize}
+
+\section{Form-factor reweighting}\label{subsection:wff}
+% some of outline by alex
+\begin{itemize}
+\item TODO
+\item Explain the generator-to-target amplitude ratio, HAMMER implementation, coefficient ordering, covariance basis/uncorrelated variations and removing scaling from variations.
+\item Document ground- and excited-charm models separately (referencing the corresponding theory sections), any changes from paper defaults (did we double the Dstst errors?), and display reweighted true q2 distributions (shape and norm, with norm including caps)
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{Hammer,Bernlochner_2018}. Further suggested reading: \cite{Caprini_1998,Bazavov_2021,PhysRevD.94.094008}.
+\end{itemize}
+
+\section{Pre-fit Corrections}\label{subsection:init_rwgt}
+% some of outline by alex
+\begin{itemize}
+\item TODO
+\item List corrections applied before the control fits, their calibration samples, and dependencies on simulated quantities.
+\item Provide a weight-flow table and verify that corrections and trigger/PID emulation are not applied twice.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-PUB-2011-025,LHCb-DP-2013-002,splot}. Further suggested reading: \cite{SunThesis2023}.
+\end{itemize}
+
+\subsection{Tracking efficiency}\label{subsection:wtrk}
+% Source correspondence: mc-correction: Tracking efficiency
+\begin{itemize}
+\item TODO
+\item Describe data-to-simulation tracking corrections and treatment of slow pions.
+\item State calibration coverage, extrapolation choices, correlations between tracks, and the uncertainty propagation.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-PUB-2011-025,LHCb-DP-2013-002}.
+\end{itemize}
+
+\subsection{Production kinematics and occupancy}\label{subsection:wjk}
+% some of outline by alex
+\begin{itemize}
+\item TODO
+\item Describe the auxiliary bottom-hadron sample, background subtraction, and the variables used to correct momentum and event multiplicity.
+\item Validate transfer to the analysis modes and compare years, polarities, and isolation categories.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{splot}.
+\end{itemize}
+
+\section{Post-fit cocktail and final reweighting}\label{outline:mc-correction-5}
+% Source correspondence: mc-correction: Post-fit cocktail, Final reweighting
+\begin{itemize}
+\item TODO
+\item Explain how fitted component fractions build the simulated mixture used for data comparisons.
+\item Define any low-missing-mass training region, iteration, regularization, and extrapolation; test that signal-rich regions do not determine their own correction.
+\item \textbf{References in Yipeng:} No explicit external citations in the corresponding subsection(s); see the parent discussion and the supporting reading below. Further suggested reading: \cite{LHCb-PAPER-2022-039,SunThesis2023}.
+\end{itemize}
+
+\section{Vertex resolution and closure}\label{outline:mc-correction-6}
+% Source correspondence: mc-correction: Additional correction on the $B$ vertex resolution
+\begin{itemize}
+\item TODO
+\item Explain the residual resolution discrepancy, chosen smearing or weighting parameterization, and how it changes the three-dimensional templates.
+\item Validate the final weighted simulation in auxiliary and control samples; distinguish inherited Run-1 assumptions from measured Run-2 corrections.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-ANA-2020-056}. Further suggested reading: \cite{LHCb-DP-2013-002,SunThesis2023}.
+\end{itemize}

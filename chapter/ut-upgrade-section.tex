@@ -1,0 +1,74 @@
+% One detector-chapter section; this file can later become a standalone chapter.
+\section{The Upstream Tracker upgrade and commissioning}\label{sec:ut-upgrade-commissioning}
+\begin{itemize}
+\item TODO
+\item Introduce the upgrade-development and construction work undertaken during Run~2, the subsequent installation, and commissioning for Run~3. The Run~2 physics analysis used the TT detector; the UT is its Upgrade~I replacement.
+\item Explain the chronology using dated milestones. The UT was installed in early 2023 \cite{AbellanBeteta:2025UTCommissioning}; distinguish laboratory commissioning, installation, and commissioning with collision data rather than calling all of these Run~2 operation.
+\item Establish the scope of your own hardware, software, testing, or commissioning contributions. Do not attribute Yipeng's work or his software projects to yourself without confirmation.
+\item \textbf{References used by Yipeng across his UT chapter:} \cite{Andrews:2018vla,Carli:2783293,Wang:2015mem,s22010107,P_Moreira_2010,gbtx_manual,gbld_manual,sca_manual,LVR_manual,LVR_output_voltage_lookup,Wyllie:2011sya,UMD_DCB_op_man,Colombo_2018,Alessio:1424363,GranadoCardoso:2702137,Gaspar:559279,pydim,nanoDAQ}.
+\item \textbf{Additional public commissioning reference:} \cite{AbellanBeteta:2025UTCommissioning}; use this for installation and operational context rather than treating the development work described by Yipeng as a final commissioning account.
+\end{itemize}
+
+\subsection{Upgrade motivation and the transition from Run~2 to Run~3}
+\begin{itemize}
+\item TODO
+\item Explain why increased luminosity and removal of the hardware trigger required a new tracking and readout system.
+\item Describe the UT role in upstream hit measurements, early momentum information, track finding, and software-trigger performance.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{CERN-LHCC-2011-001,Albrecht_2014,D_Ambrosio_2017,Piucci_2017,CERN-LHCC-2014-016,Aaij:2019zbu,LHCb-PUB-2014-027,LHCB-FIGURE-2020-014,Hennessy_2017,Wang:2015mem,LHCb-TDR-015,Massafferri_2020,Berninghoff:2810671,Okamura:2837863}.
+\end{itemize}
+
+\subsection{Detector layout, sensors, and staves}
+\begin{itemize}
+\item TODO
+\item Describe four measurement planes, strip orientations, sensor geometry and segmentation, acceptance, and the detector relationship to the magnet.
+\item Summarize stave construction, cooling, hybrid circuits, radiation environment, production tests, and the performance requirements that motivated the design.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{Andrews:2018vla,Carli:2783293,Wang:2015mem,s22010107,P_Moreira_2010,gbtx_manual,gbld_manual,sca_manual,LVR_manual,LVR_output_voltage_lookup}.
+\end{itemize}
+
+\subsection{Front-end electronics and readout}
+\begin{itemize}
+\item TODO
+\item Explain SALT front-end processing, the PEPI electronics, data flow, optical links, and power distribution.
+\item Distinguish detector control, timing and fast control, and event-data paths with a compact interface table.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{Andrews:2018vla,P_Moreira_2010,gbtx_manual,gbld_manual,sca_manual}.
+\end{itemize}
+
+\subsubsection{Low-voltage regulation}
+\begin{itemize}
+\item TODO
+\item Describe low-voltage regulators, configuration and monitoring, operating tolerances, and how power quality enters noise and stability tests.
+\item Document the tests you performed and cite the correct version of the relevant manuals.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{LVR_manual,LVR_output_voltage_lookup}.
+\end{itemize}
+
+\subsection{Data control boards and communication links}
+\begin{itemize}
+\item TODO
+\item Describe DCB responsibilities, timing distribution, GBT connections, e-link organization, and interfaces to the front end.
+\item Outline reset and initialization sequencing; put register-level implementation detail in an appendix.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{Wyllie:2011sya,UMD_DCB_op_man,gbtx_manual,s22010107}.
+\end{itemize}
+
+\subsection{Quality assurance and commissioning procedures}
+\begin{itemize}
+\item TODO
+\item Present board and link qualification, pattern or loopback tests, error-rate measurement, monitoring, and acceptance criteria.
+\item Separate laboratory tests, integration tests before installation, and commissioning after installation. Provide sample sizes, failures, recovery procedures, and final qualified yields for your own work.
+\item \textbf{References cited by Yipeng in the corresponding material:} No explicit citations in this subsection; consult the parent section references.
+\end{itemize}
+
+\subsection{Online control and commissioning software}
+\begin{itemize}
+\item TODO
+\item Explain the experiment-control hierarchy and UT interfaces to the online system.
+\item Describe DIM, MiniDAQ, and any relevant test client; distinguish inherited software from your contributions and cite the actual repository/version used.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{Colombo_2018,Alessio:1424363,GranadoCardoso:2702137,Gaspar:559279,pydim,nanoDAQ}.
+\end{itemize}
+
+\subsection{Commissioning results and personal contributions}
+\begin{itemize}
+\item TODO
+\item Summarize only results supported by your measurements: successful configuration, link stability, noise, synchronization, calibration, and readiness for data taking as applicable.
+\item State your responsibilities and collaboration interfaces. Add operational results from later Run~3 commissioning as context, clearly separated from your own work.
+\item \textbf{References cited by Yipeng in the corresponding material:} \cite{Andrews:2018vla,Carli:2783293,Wang:2015mem,s22010107,P_Moreira_2010,gbtx_manual,gbld_manual,sca_manual,LVR_manual,LVR_output_voltage_lookup,Wyllie:2011sya,UMD_DCB_op_man,Colombo_2018,Alessio:1424363,GranadoCardoso:2702137,Gaspar:559279,pydim,nanoDAQ}.
+\end{itemize}

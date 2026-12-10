@@ -1,0 +1,125 @@
+% Variables
+\newcommand\rdx{\ensuremath{\mathcal{R}(D^{0,*+})}\xspace}
+\newcommand\rdp{\ensuremath{\mathcal{R}(D^{(*)+})}\xspace}
+\newcommand{\rd}{\ensuremath{\mathcal{R}(D)}\xspace}
+\newcommand{\rdz}{\ensuremath{\mathcal{R}(D^0)}\xspace}
+\newcommand{\rdst}{\ensuremath{\mathcal{R}(D^{*})}\xspace}
+\newcommand{\rdstp}{\ensuremath{\mathcal{R}(D^{*+})}\xspace}
+\newcommand{\rdstz}{\ensuremath{\mathcal{R}(D^{*0})}\xspace}
+\newcommand{\dstst}{\ensuremath{D^{**}}\xspace}
+\newcommand{\dststs}{\ensuremath{D_s^{**}}\xspace}
+\newcommand{\dststH}{\ensuremath{D_H^{**}}\xspace}
+\newcommand{\bftaumu}{\ensuremath{\mathcal{B}(\taum \rightarrow \mun\neumb\neut)}}
+\newcommand{\dxmu}{\ensuremath{D^{(*)}\mu}\xspace}
+
+%\newcommand{\BFDTau}{\ensuremath{\mathcal{B}(B \rightarrow D^{0,*+} \taum \neutb)}\xspace}
+%\newcommand{\BFDMu}{\ensuremath{\mathcal{B}(B \rightarrow D^{0,*+} \mun \neumb)}\xspace}
+\newcommand{\bfsig}{\ensuremath{\mathcal{B}(B \rightarrow D^{(*)} \taum \neutb)}\xspace}
+\newcommand{\bfnorm}{\ensuremath{\mathcal{B}(B \rightarrow D^{(*)} \mun \neumb)}\xspace}
+
+\newcommand{\bctau}{\decay{\bquark}{\cquark \tau \nu_{\tau}}}
+\newcommand{\bcl}{\decay{\bquark}{\cquark \ell \nu_{\ell}}}
+% \newcommand{\bsll}{\decay{\bquark}{\squark \ell^+ \ell^-}}
+
+% Software
+\def\RooUnfold{\texttt{RooUnfold}\xspace}
+\def\Hammer{\texttt{Hammer}\xspace}
+\def\HistFactory{\textsc{HistFactory}\xspace}
+\def\pidcalib{\textsc{pidcalib\oldstylenums{2}}\xspace}
+\def\trackcalib{\textsc{trackcalib}\xspace}
+\def\xgboost{\texttt{XGboost}\xspace}
+\def\dim{\texttt{DIM}\xspace}
+\def\nanoDAQ{\texttt{nanoDAQ}\xspace}
+\def\pydim{\texttt{pydim}\xspace}
+
+% MISC
+\def\sWeight{\mbox{\em sWeight}\xspace}
+
+% Fit variables
+\newcommand{\mmm}{\ensuremath{m^2_\text{miss}}\xspace}
+\newcommand{\qq}{\ensuremath{q^2}\xspace}
+\newcommand{\el}{\ensuremath{E^*_\muon}\xspace}
+
+% Selection variables
+\def\pt{\ensuremath{p_T}\xspace}
+\def\ptot{\ensuremath{p}\xspace}
+
+\newcommand{\ProbNN}[1]{MC15TuneV1ProbNN#1\xspace}
+\newcommand{\PID}[1]{DLL#1\xspace}
+\def\isMuon{\texttt{isMuon}\xspace}
+\def\DIRA{{\em DIRA}\xspace}
+\def\DOCA{{\em DOCA}\xspace}
+\def\IP{\text{Impact Parameter}\xspace}
+\def\PrmVtx{\text{Primary Vertex}\xspace}
+\def\UBDT{\ensuremath{\mu}\text{BDT}\xspace}
+
+\newcommand{\anyChiSq}[1]{\ensuremath{{\chi^2}_\text{#1}}\xspace}
+\def\ipChiSq{\anyChiSq{IP}}
+
+\newcommand{\isoBDT}[1]{\text{BDT}\ensuremath{_#1}\xspace}
+\newcommand{\isoTrack}[1]{Track type\ensuremath{_#1}\xspace}
+
+% misID variables
+\newcommand{\misEff}[2][]{\ensuremath{\epsilon(\ensuremath{#1} \rightarrow \ensuremath{#2})}\xspace}
+
+% comb variables
+\newcommand{\DstComb}{\ensuremath{D^*} combinatorial\xspace}
+\newcommand{\BComb}{\ensuremath{B} combinatorial\xspace}
+
+% math
+\newcommand{\erf}{\ensuremath{\text{erf}}\xspace}
+\newcommand{\erfinv}{\ensuremath{\text{erf}^{-1}}\xspace}
+\newcommand{\PSpt}{\ensuremath{\mathcal{PS}}\xspace}
+% Feynman slash
+\newcommand{\fsl}[1]{\ensuremath{\centernot{#1}}}
+\renewcommand{\vec}[1]{\bm{#1}}
+
+% unit
+\def\MeVSq{MeV$^2$}
+\def\GeVSq{GeV$^2$}
+
+% fit parameters, both chans
+\newcommand{\fitRDststRaw}{\ensuremath{\mathcal{R}(\Dstst)_\text{avg}^\text{raw}}\xspace}
+\newcommand{\fitRDiRatio}{\ensuremath{r(\Dstst_i)}\xspace}  % e.g. RD1Ratio
+\newcommand{\fitfsfd}{\ensuremath{\frac{f_s}{f_d}}\xspace}  % fs_fd
+\newcommand{\fitDDuvsd}{\ensuremath{\rho_{DDX\,u/d}}\xspace}  % e.g. DD_uvsd
+\newcommand{\fitfdDDX}{\ensuremath{f_{DDX,d}}\xspace}  % e.g. fdDD
+\newcommand{\fitfuDDX}{\ensuremath{f_{DDX,u}}\xspace}  % e.g. fuDD
+\newcommand{\fitfDDX}{\ensuremath{f_{DDX}}\xspace}     % e.g. fDD, fDstD
+\newcommand{\fitDDXuvsd}{\ensuremath{\rho_{DDX,u/d}}\xspace}  % e.g. DD_uvsd
+% fit parameters, D0 chan
+\newcommand{\fitNDmu}{\ensuremath{N_{D\mu}}\xspace}
+\newcommand{\fitRDEff}{\ensuremath{\eta_{\Dz}}\xspace}
+\newcommand{\fitNDststDz}{\ensuremath{n^{0}_{\Dstst}}\xspace}  % NDststD0
+\newcommand{\fitBFDDi}{\ensuremath{\mathcal{B}_{\Dstst_i}^{0}}\xspace}  % e.g. BFDD1
+\newcommand{\fitnormfd}{\ensuremath{r_{\Dstarz}^{0}}\xspace}
+\newcommand{\fitisoDi}{\ensuremath{\rho_{\Dstst_i}^\text{isospin}}\xspace}  % e.g. iso_D1
+\newcommand{\fitfDDi}{\ensuremath{f_{\Dstst_i}^{0}}\xspace}  % e.g. fDD1
+\newcommand{\fitRDDstst}{\ensuremath{\rho_{\mathcal{R}(\Dstst)}^0}\xspace}
+% fit parameters, D* chan
+\newcommand{\fitNmu}{\ensuremath{N_{\Dstar\mu}}\xspace}
+\newcommand{\fitDstISO}{\ensuremath{r_{\Dstar}^\text{isospin}}\xspace}
+\newcommand{\fitRDstEff}{\ensuremath{\tilde{\eta}_{\Dstarp}}\xspace}
+\newcommand{\fitRdDstEffFactor}{\ensuremath{\frac{\eta_{\Dstarp}}{\tilde{\eta}_{\Dstarp}}}\xspace}
+\newcommand{\fitRuDstEffFactor}{\ensuremath{\frac{\eta_{\Dstarz}}{\tilde{\eta}_{\Dstarp}}}\xspace}
+\newcommand{\fitBFDi}{\ensuremath{\mathcal{B}_{\Dstst_i}^{*}}\xspace}  % e.g. BFD1
+\newcommand{\fitBFDstpi}{\ensuremath{\mathcal{B}_{\Dstst}^{*}}\xspace}
+\newcommand{\fitisolationsys}{\ensuremath{\epsilon_\text{isolation}}\xspace}
+\newcommand{\fitNDststz}{\ensuremath{n_{\Dstst}^{*}}\xspace}  % NDstst0
+\newcommand{\fitfdDD}{\ensuremath{f_{DDX,d}^0}\xspace}
+\newcommand{\fitfDi}{\ensuremath{f_{\Dstst_i}^{*}}\xspace}  % e.g. fDD1
+\newcommand{\fitRDstst}{\ensuremath{\rho_{\mathcal{R}(\Dstst)}^*}\xspace}
+\newcommand{\fitftwofonep}{\ensuremath{\frac{f_{s2}}{f_{s1'}}}\xspace}  % f2_f1p
+
+% Additional thesis commands
+\newcommand{\RDp}{\ensuremath{\mathcal{R}(D^{+})}\xspace}
+\newcommand{\RDXp}{\ensuremath{\mathcal{R}(D^{(*)+})}\xspace}
+\newcommand{\RJpsi}{\ensuremath{\mathcal{R}(\jpsi)}\xspace}
+\newcommand{\RK}{\ensuremath{\mathcal{R}(K)}\xspace}
+\newcommand*\dif{\mathop{}\!\mathrm{d}}
+\newcommand{\brf}[2]{\frac{\mathcal{B}( #1 )}{\mathcal{B}( #2 )}} % my command for writing branching fractions more easily
+\providecommand{\anaTitle}{TODO}
+\providecommand{\anaAsciiTitle}{TODO}
+\providecommand{\anaAuthor}{Alex Fernez}
+\providecommand{\anaAuthorFull}{Alex Fernez}
+\providecommand{\anaAbstract}{TODO}

@@ -1,0 +1,32 @@
+\usepackage{mathtools,bm,centernot,tabularx,booktabs,pdflscape,afterpage,etoolbox,listings,lstautogobble,enumitem}
+\usepackage[symbol,restart,breakwithin]{parnotes}
+\usepackage[section,above,below]{placeins}
+\usepackage[capitalize]{cleveref}
+\lstset{
+    basicstyle=\linespread{1.1}\footnotesize\ttfamily,
+    breaklines=true,
+    basewidth={.53em},
+    keepspaces=true,
+    frame=single,
+    framerule=0pt,
+    framesep=2mm,
+    autogobble=true,
+    backgroundcolor=\color[gray]{0.8},
+    showstringspaces=false,
+    commentstyle=\color{blue}\textit,
+    keywordstyle=\color{magenta}\textbf,
+}
+\lstset{escapeinside={<@}{@>}}
+\newcommand{\codecolor}[2]{\textcolor{#1}{#2}}
+
+\newcommand{\smalltt}[1]{{\small\texttt{#1}}}
+
+\newcommand{\techlink}[1]{}
+
+\newcommand{\techurllink}[2]{\href{#1}{\nolinkurl{#2}}}
+
+\newcommand\paragraphtoc[1]{\paragraph{#1}\addcontentsline{toc}{section}{#1}}
+
+\DeclarePairedDelimiter\bra{\langle}{\rvert}
+\DeclarePairedDelimiter\ket{\lvert}{\rangle}
+\DeclarePairedDelimiterX\braket[2]{\langle}{\rangle}{#1\,\delimsize\vert\,\mathopen{}#2}
