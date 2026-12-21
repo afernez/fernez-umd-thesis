@@ -42,6 +42,161 @@
 \item \textbf{References cited by Yipeng in the corresponding material:} \cite{splot}.
 \end{itemize}
 
+\subsection{Correction of scintillating-pad-detector occupancy}
+\label{subsection:nspd-correction}
+% Working outline, checked against the production fitter and the study validators.
+% Numerical results below are nominal production fits dated 2026-11-05.
+% This is an outline for expansion, not a claim of a completed uncertainty study.
+
+\paragraph{Purpose and calibration strategy.}
+\begin{itemize}
+\item Define $N$ as the number of fired scintillating-pad-detector (SPD) channels and $T$ as the reconstructed track multiplicity. These are related occupancy observables, but are not interchangeable. Simulation underestimates the SPD activity remaining after the nominal production-kinematics and occupancy reweighting.
+\item Explain why this matters: the Run-2 hardware-trigger occupancy requirement relevant here is $N<450$. Its efficiency and correlations with kinematics must be represented when using tracker-only simulation, in which a meaningful simulated SPD response is unavailable. Cite the Run-2 trigger description for detector/trigger context, not as a source for the correction proposed here~\cite{LHCb-DP-2019-001}.
+\item Derive an empirical response using fully simulated $B^+\to J/\psi K^+$ and background-subtracted collision data. Use the dimuon-trigger control sample to avoid imposing the hadronic SPD requirement being calibrated; document the exact trigger selections and any residual SPD restrictions of the calibration sample.
+\item Apply the correction after the nominal two-stage initial reweighting: $(B\text{ vertex's associated PV NDOF},T)$, followed by $(p_{\rm T}(B),\eta(B))$. Retain the other MC correction weights. The new response transforms an occupancy observable; it is not an additional multiplicative event weight and does not itself change $T$ or the original kinematics.
+\item Obtain signal weights from the $B$-mass fit using the sPlot method~\cite{splot}. State the assumption concerning independence of the discriminating mass and SPD occupancy within each component, and test residual dependence. Keep signed signal weights in the data histograms.
+\item Interpret the model as a phenomenological correction for missing simulated occupancy. A Poisson law is compatible with a sum of approximately independent rare contributions; a term proportional to occupancy allows the discrepancy to grow with event activity. It does not identify a unique detector-level cause. Spillover, pileup, detector response and event-generation differences are possible contributions, not established diagnoses of this fitted discrepancy.
+\end{itemize}
+
+\paragraph{Event-level transformation.}
+For each simulated event with original SPD count $N=n$, draw an additional integer count $K$ according to
+\begin{equation}
+ K\mid N=n\sim\operatorname{Pois}(\lambda_y(n)),\qquad
+ \lambda_y(n)=a_y n+b_y,\qquad N_{\rm corr}=N+K,
+ \label{eq:nspd-event-response}
+\end{equation}
+where $y$ labels the data-taking year. Equivalently,
+\begin{equation}
+ \Pr(N_{\rm corr}=m\mid N=n)=
+ \begin{cases}
+ \displaystyle e^{-(a_y n+b_y)}\frac{(a_y n+b_y)^{m-n}}{(m-n)!},&m\geq n,\\
+ 0,&m<n.
+ \end{cases}
+ \label{eq:nspd-conditional-pmf}
+\end{equation}
+\begin{equation}
+ \mathbb{E}[N_{\rm corr}\mid N=n]=(1+a_y)n+b_y,\qquad
+ \operatorname{Var}(N_{\rm corr}\mid N=n)=a_y n+b_y.
+ \label{eq:nspd-conditional-moments}
+\end{equation}
+\begin{itemize}
+\item The added count depends on the original count: $K$ and $N$ are not independent. This is a conditional response, not a translation-invariant convolution. The event-level distribution is an ordinary Poisson; no exported shift-CDF table is required.
+\item The transformation is one-sided and preserves integer counts. It leaves run/event identity and reconstructed tracks unchanged. Its transfer to another decay assumes that the missing SPD response at fixed $N$ is sufficiently similar between samples; this must be checked rather than inferred from calibration closure alone.
+\end{itemize}
+
+\paragraph{Fit to the weighted distributions.}
+\begin{itemize}
+\item Build an adaptive Gaussian kernel-density estimate (KDE) from weighted MC, implemented with RooKeysPdf. Schematically,
+\begin{equation}
+ f_{\rm MC}(x)=\frac{1}{W}\sum_i w_i\frac{1}{h_i}
+ \phi\!\left(\frac{x-N_i}{h_i}\right),\qquad W=\sum_i w_i,
+ \label{eq:nspd-kde}
+\end{equation}
+where $\phi$ is the standard-normal density and the bandwidths $h_i$ are adaptive. Normalize the finite-range density consistently. Cite the KEYS methodology~\cite{Cranmer:2001kernel}; distinguish this smooth numerical source representation from the physical integer-valued count.
+\item Discretize that source density into integer-count probabilities and apply the conditional response explicitly:
+\begin{align}
+ p_n&=\int_n^{n+1} f_{\rm MC}(x)\,\mathrm{d}x,\qquad n=0,\ldots,899,\\
+ q_m(a_y,b_y)&=\sum_{n=0}^{m}p_n\,
+ e^{-(a_y n+b_y)}\frac{(a_y n+b_y)^{m-n}}{(m-n)!}.
+ \label{eq:nspd-response-sum}
+\end{align}
+There are no stochastic draws inside the fit: for each trial $(a_y,b_y)$ the expected corrected histogram is evaluated by this response sum, then compared to the sWeighted data using RooFit chi-square minimization.
+\item \textbf{(ANA only)} The production implementation represents each $q_m$ uniformly over $[m,m+1)$, with 90 ten-hit histogram bins on $[0,900)$. The objective uses the interval $[30,870]$. RooFit handles PDF normalization over its configured finite range; probability above 900 is not periodically wrapped back. For any normalized finite-range display, distinguish the restricted PDF from the full physical response in Eq.~\ref{eq:nspd-response-sum}, which has support beyond 899.
+\item \textbf{(ANA only)} Integrate the KDE within each one-hit interval using 20 midpoint subdivisions by default. Use RooKeysPdf with no boundary mirroring and smoothing factor 1.2; accepted MC weights are in $[0,1000]$. Both parameters float, with $a\in[0,5]$ and $b\in[0,200]$; starting values are 0.13 and 10. The conditional response uses direct sums and does not use an FFT. The 30-hit tail exclusions are retained analysis choices, not a necessary FFT boundary treatment for this method; assess their impact.
+\item \textbf{(ANA only)} Record the input production, mass-fit/sWeight version, existing correction weights, KDE settings/cache provenance, ROOT version, minimizer status, covariance matrix and numerical integration checks. A cached KDE accelerates the calculation but must reproduce a newly built KDE for the same input and settings.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c c c c c}
+\hline
+Year & $\widehat a_y$ & $\widehat b_y$ & Fit status & Covariance quality\\
+\hline
+2016 & 0.103368 & 15.1510 & 0 & 3\\
+2017 & 0.136863 & 14.0951 & 0 & 3\\
+2018 & 0.081645 & 15.8836 & 0 & 3\\
+\hline
+\end{tabular}
+\caption{Nominal conditional-Poisson parameters from the production fits dated 5 November 2026. Counts are dimensionless. Parameter uncertainties and their correlations are stored in the fit records and should be included when finalizing the uncertainty treatment. Numerical convergence does not by itself establish goodness of fit.}
+\label{tab:nspd-parameters}
+\end{table}
+
+\paragraph{J/\texorpdfstring{$\psi$}{psi} K calibration closure.}
+\begin{itemize}
+\item Independently enact Eq.~\ref{eq:nspd-event-response} on the original weighted MC events, and compare original MC, corrected MC and sWeighted data. This checks the fitted response against an event-level implementation; it uses the calibration sample and is not an independent predictive test.
+\item Show inclusive distributions and ratios, then repeat in $T\in[0,80)$, $[80,140)$, $[140,200)$, $[200,250)$ and $[250,\infty)$. These plots apply the same inclusive parameters in every bin; they do not use independently fitted per-bin parameters. Agreement of the inclusive projection alone is insufficient to establish the joint $(N,T)$ response.
+\item State that the plotted MC histograms are independently normalized to the data yield over the full displayed range $0\leq N<900$, and separately in each track bin. Therefore these are shape comparisons, not measurements of absolute efficiency. Report overflow separately.
+\item \textbf{(ANA only)} Histogram uncertainties use sums of squared weights. The displayed diagnostic statistic is
+\begin{equation}
+ \chi^2_{\rm hist}=\sum_{j:\,V_j>0}
+ \frac{(D_j-cM_j)^2}{V_j},\qquad
+ V_j=\sum_{i\in j,\,\mathrm{data}}s_i^2+
+ c^2\sum_{i\in j,\,\mathrm{MC}}w_i^2,
+ \quad c=\frac{\sum_jD_j}{\sum_jM_j}.
+\end{equation}
+The ratio errors propagate these same statistical variances treating $c$ as fixed. This diagnostic ignores fitted-parameter uncertainty, normalization-induced correlations, sWeight-fit correlations and shared-event effects; do not interpret it as a calibrated goodness-of-fit probability without further work.
+\item \textbf{(ANA only)} Optionally record weighted Pearson correlations of $N$ and $T$, retaining signed data weights. These are supplementary diagnostics, not a substitute for the conditional distributions; neither the correction nor the initial reweighting is fitted to this coefficient alone.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{chapter/figures/nspd-correction/2016-fit.png}\hfill
+\includegraphics[width=0.48\textwidth]{chapter/figures/nspd-correction/2016-jpsik-closure.png}
+\caption{2016 conditional-Poisson calibration: the deterministic response fit (left) and event-level random-shift closure (right). The right panel includes MC/data ratios and statistical error bars. These plots show the performance of the chosen empirical model, not a claim of perfect agreement.}
+\label{fig:nspd-jpsik-closure}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.46\textwidth]{chapter/figures/nspd-correction/2016-jpsik-ntracks-0-80.png}
+\includegraphics[width=0.46\textwidth]{chapter/figures/nspd-correction/2016-jpsik-ntracks-80-140.png}\\
+\includegraphics[width=0.46\textwidth]{chapter/figures/nspd-correction/2016-jpsik-ntracks-140-200.png}
+\includegraphics[width=0.46\textwidth]{chapter/figures/nspd-correction/2016-jpsik-ntracks-200-250.png}\\
+\includegraphics[width=0.46\textwidth]{chapter/figures/nspd-correction/2016-jpsik-ntracks-250-inf.png}
+\caption{2016 J/\ensuremath{\psi} K closure in five reconstructed-track-multiplicity intervals, using the inclusive conditional-Poisson parameters throughout. Consider retaining only representative bins in the thesis and all five in the analysis note.}
+\label{fig:nspd-jpsik-occupancy}
+\end{figure}
+
+\paragraph{Transfer to fully simulated semileptonic decays.}
+\begin{itemize}
+\item Apply the same year-specific $(\widehat a_y,\widehat b_y)$ to the original SPD counts in fully simulated $\overline B{}^0\to D^{*+}\mu^-\overline\nu_\mu$ events, without refitting. Compare to a normalization-enriched, isolated collision-data sample. This tests portability beyond the calibration topology, but is not strict signal-only closure because this data sample is not background-subtracted.
+\item The validation includes the physical occupancy requirement: retain corrected MC only when $N_{\rm corr}<450$; data use the measured $N<450$. Plot independently normalized distributions over $[0,450)$, with ratios and statistical errors. Keep the passing fraction separately for the trigger-efficiency application; shape normalization hides losses across the threshold.
+\item \textbf{(ANA only)} Current validator selections: both samples require the isolation region, $p_K,p_\pi<200\,\mathrm{GeV}$, $p_\mu<100\,\mathrm{GeV}$, and each of the first three isolation-track momenta below $200\,\mathrm{GeV}$. Data additionally require $m_{\rm miss}^2<0.4\,\mathrm{GeV}^2$ and the muon-BDT selection. MC require the trigger and valid form-factor reweighting, with the stored combined weight $w$; truth matching is assumed upstream. No extra track-$\chi^2$/ndf cut is applied here.
+\item \textbf{(ANA only; resolve before finalizing)} The present script applies the low-$m_{\rm miss}^2$ requirement to data only, not to MC. Decide whether to align these selections or justify the difference; do not describe the existing plot as having identical missing-mass requirements. Data are unit-weighted; MC include the stored tracking, initial, PID/muon-BDT and form-factor corrections.
+\item The current cross-check begins with nominal $N<450$ MC and then applies the corrected cut. For this nonnegative additive model, events with $N\geq450$ cannot migrate below threshold, so excluding them does not remove potential passing corrected events. Existing trigger selections still condition the comparison and must be stated.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{chapter/figures/nspd-correction/2016-dstmunu-transfer.png}
+\caption{2016 transfer cross-check in fully simulated $\overline B{}^0\to D^{*+}\mu^-\overline\nu_\mu$ against normalization-enriched data, using the J/\ensuremath{\psi} K conditional-Poisson parameters. Both the differing sample composition and the current selection caveat described in the text must be considered. Histograms are normalized after the SPD requirement; this plot does not measure its absolute efficiency.}
+\label{fig:nspd-dstmunu-transfer}
+\end{figure}
+
+\paragraph{Production and trigger-emulation integration.}
+\begin{itemize}
+\item Store the corrected count in an auxiliary tuple and retain the original count. Add this friend to step-2 fully simulated $J/\psi K$ and semileptonic productions. Reuse the same response implementation for validation and production.
+\item \textbf{(ANA only)} Production uses a reproducible pseudorandom generator seeded from the run/event identifiers and a fixed analysis seed. Given unchanged inputs, parameters and software, the correction is independent of file/chunk order. Retain run/event identifiers and entry alignment in friends. Reuse existing friends for trigger-training samples; warn and recalculate only if unavailable. Parameter or software changes require explicitly regenerating cached auxiliaries.
+\item Train the nominal L0Hadron D0 TOS emulator on FullSim events preselected with $N_{\rm corr}<450$, using the original hadronic TOS decision as target and $T$ among the inputs. Tracker-only events do not receive a fictitious directly simulated SPD count; use the calibrated occupancy acceptance versus track multiplicity and conditional trigger-emulation probabilities.
+\item For the current implementation, write schematically
+\begin{equation}
+ w_{\rm L0}=\epsilon_{\rm SPD}(T)
+ \left[h+t-h\,t\right],\qquad
+ \epsilon_{\rm SPD}(T)=\Pr(N_{\rm corr}<450\mid T),
+\end{equation}
+where $h$ and $t$ are the hadronic-TOS and global-TIS emulation weights for the SPD-selected sample. Explain the trigger-OR factorization assumptions in the trigger chapter; the occupancy efficiency must not be included a second time in $h$ or $t$.
+\item \textbf{(ANA only)} An alternative stored training target combines the original hadronic TOS decision with $N_{\rm corr}<450$ without preselection. Distinguish that diagnostic model from the nominal preselected training; do not mix their weights with the same acceptance factor without checking double counting.
+\end{itemize}
+
+\paragraph{Model choice, limitations and remaining uncertainty work.}
+\begin{itemize}
+\item Briefly mention the alternatives tested: constant Poisson, an independent shift kernel, gamma and negative-binomial shifts, conditional versions, double-sided responses, and multiplicative Gaussian scales fitted to either SPD counts or SPD/track ratios. Prefer the nominal conditional Poisson for its simple count-valued response and the observed validation performance, rather than claiming it is a unique microscopic description.
+\item \textbf{(ANA only)} The study also tested independent fits in five track intervals. Some alternative fits did not converge; agreement of repeated numerical results is not evidence of a valid minimum. Archive status/covariance diagnostics separately from physics comparisons. Do not rank these models only by one Pearson coefficient or a marginal projection.
+\item TODO: quantify parameter-covariance propagation into the SPD acceptance, KDE bandwidth and integration/range variations, residual conditional-shape discrepancies, control-sample/trigger-selection biases, year/polarity dependence and transfer uncertainties. Avoid treating the MC random seed as an additional physical uncertainty; numerical sampling fluctuations can be checked separately.
+\item TODO: decide how calibration and transfer residuals enter the final analysis systematic model. No final prescription is asserted by this outline. The references cited above support trigger context, background subtraction and density estimation; they are not evidence of a prior published use of this exact conditional-Poisson SPD correction.
+\end{itemize}
+
+
 \section{Post-fit cocktail and final reweighting}\label{outline:mc-correction-5}
 % Source correspondence: mc-correction: Post-fit cocktail, Final reweighting
 \begin{itemize}

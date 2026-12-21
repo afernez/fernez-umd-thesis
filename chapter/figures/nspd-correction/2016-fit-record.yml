@@ -1,0 +1,481 @@
+schema_version: 1
+model: conditional_poisson
+tag: '2016'
+data_files:
+- /home/afernez/lhcb-ntuples-gen/run2-JpsiK/fit/fit_results/JpsiK-26_10_17_02_01_35-std-fit-2016-L0DiMuon/fit.root
+mc_files:
+- /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--md.root
+- /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--mu.root
+tree: tree
+data_weight: sw_sig
+mc_weight: w
+observable_range:
+- 0
+- 900
+fit_range:
+- 30
+- 870
+data_histogram_bins: 90
+mc_pdf:
+  type: RooKeysPdf
+  rho: 1.2
+  mirror: NoMirror
+root_version: 6.24/02
+parameters:
+  slope:
+    value: 0.10336811950213187
+    error: 0.0012033654687956807
+    fixed: false
+    bounds:
+    - 0.0
+    - 5.0
+  offset:
+    value: 15.151045341408764
+    error: 0.2845925428038134
+    fixed: false
+    bounds:
+    - 0.0
+    - 200.0
+fit:
+  status: 0
+  covariance_quality: 3
+  chi2: 1363.1594648874118
+  edm: 8.080933986555915e-08
+  floating_parameter_order:
+  - conditional_a
+  - conditional_b
+  covariance:
+  - - 1.448089832464137e-06
+    - -0.00024842386783192276
+  - - -0.00024842386783192276
+    - 0.08099369618377594
+slope: 0.10336811950213187
+offset: 15.151045341408764
+sampling: K | N=n ~ Poisson(slope*n + offset); Ncorrected = n + K
+shift_support: nonnegative integers (unbounded)
+response_method: direct discrete conditional-response sum (no FFT)
+mc_discretization: pMC(n) = integral of RooKeysPdf over [n,n+1), n=0,...,899
+mc_integration_subdivisions_per_hit: 20
+output_representation: P(M=m) spread uniformly over [m,m+1); overflow is not wrapped
+  or clipped
+validation_correlations:
+  jpsik:
+    inclusive:
+      statistic: 'weighted Pearson: cov_w(x,y)/sqrt(var_w(x)*var_w(y))'
+      signed_weights: Use original signed data sWeights, not absolute weights; no
+        clipping of r
+      model: conditional_poisson
+      seed: 12345
+      data_weight: sw_sig
+      mc_weight: w
+      data_files:
+      - /home/afernez/lhcb-ntuples-gen/run2-JpsiK/fit/fit_results/JpsiK-26_10_17_02_01_35-std-fit-2016-L0DiMuon/fit.root
+      mc_files:
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--md.root
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--mu.root
+      tree: tree
+      selection: Same validation selection; each variant restricted to 0 <= SPD <
+        900
+      ntracks_range:
+      - null
+      - null
+      mc_acceptance: 0 <= original nspdhits <= 900 and 0 <= w <= 1000
+      samples:
+        data:
+          entries: 796084
+          negative_weight_entries: 166608
+          sum_weights: 575667.7221536108
+          sum_weights_squared: 638719.9362408655
+          pearson_r: 0.8791740101540112
+          mean_ntracks: 197.98625076178337
+          mean_nspdhits: 351.8492784449018
+          variance_ntracks: 13187.107165970603
+          variance_nspdhits: 28311.271551657763
+          covariance: 16987.493227388124
+          status: ok
+          delta_r_from_data: 0.0
+        mc:
+          entries: 442411
+          negative_weight_entries: 0
+          sum_weights: 317596.9039228031
+          sum_weights_squared: 394057.14019523736
+          pearson_r: 0.9499927905910346
+          mean_ntracks: 191.5989806496969
+          mean_nspdhits: 307.92119865773697
+          variance_ntracks: 11573.04190822486
+          variance_nspdhits: 24223.430382894036
+          covariance: 15906.033584459034
+          status: ok
+          delta_r_from_data: 0.07081878043702339
+        shifted:
+          entries: 442231
+          negative_weight_entries: 0
+          sum_weights: 316799.19241423503
+          sum_weights_squared: 389938.88729194563
+          pearson_r: 0.948222467041889
+          mean_ntracks: 190.52885443165553
+          mean_nspdhits: 353.44063281086204
+          variance_ntracks: 11134.400965921115
+          variance_nspdhits: 28745.96260890112
+          covariance: 16964.149761035816
+          status: ok
+          delta_r_from_data: 0.06904845688787775
+    ntracks_0_80:
+      statistic: 'weighted Pearson: cov_w(x,y)/sqrt(var_w(x)*var_w(y))'
+      signed_weights: Use original signed data sWeights, not absolute weights; no
+        clipping of r
+      model: conditional_poisson
+      seed: 12345
+      data_weight: sw_sig
+      mc_weight: w
+      data_files:
+      - /home/afernez/lhcb-ntuples-gen/run2-JpsiK/fit/fit_results/JpsiK-26_10_17_02_01_35-std-fit-2016-L0DiMuon/fit.root
+      mc_files:
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--md.root
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--mu.root
+      tree: tree
+      selection: Same validation selection; each variant restricted to 0 <= SPD <
+        900
+      ntracks_range:
+      - 0
+      - 80
+      mc_acceptance: 0 <= original nspdhits <= 900 and 0 <= w <= 1000
+      samples:
+        data:
+          entries: 71834
+          negative_weight_entries: 7436
+          sum_weights: 62610.88909913967
+          sum_weights_squared: 66536.3775189803
+          pearson_r: 0.5976829302615256
+          mean_ntracks: 59.03523528281685
+          mean_nspdhits: 132.59743262662116
+          variance_ntracks: 215.4159478365391
+          variance_nspdhits: 2654.3604350750484
+          covariance: 451.94930861737436
+          status: ok
+          delta_r_from_data: 0.0
+        mc:
+          entries: 90986
+          negative_weight_entries: 0
+          sum_weights: 37084.250274812744
+          sum_weights_squared: 17081.95830736431
+          pearson_r: 0.6944394816179171
+          mean_ntracks: 57.115271779044264
+          mean_nspdhits: 101.50687845489146
+          variance_ntracks: 246.68152205878621
+          variance_nspdhits: 1520.2609263628772
+          covariance: 425.2670951276122
+          status: ok
+          delta_r_from_data: 0.0967565513563915
+        shifted:
+          entries: 90986
+          negative_weight_entries: 0
+          sum_weights: 37084.250274812744
+          sum_weights_squared: 17081.95830736431
+          pearson_r: 0.6895603086806598
+          mean_ntracks: 57.115271779044264
+          mean_nspdhits: 127.15876643800668
+          variance_ntracks: 246.68152205878621
+          variance_nspdhits: 1873.4204114353315
+          covariance: 468.76825001351307
+          status: ok
+          delta_r_from_data: 0.09187737841913413
+    ntracks_80_140:
+      statistic: 'weighted Pearson: cov_w(x,y)/sqrt(var_w(x)*var_w(y))'
+      signed_weights: Use original signed data sWeights, not absolute weights; no
+        clipping of r
+      model: conditional_poisson
+      seed: 12345
+      data_weight: sw_sig
+      mc_weight: w
+      data_files:
+      - /home/afernez/lhcb-ntuples-gen/run2-JpsiK/fit/fit_results/JpsiK-26_10_17_02_01_35-std-fit-2016-L0DiMuon/fit.root
+      mc_files:
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--md.root
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--mu.root
+      tree: tree
+      selection: Same validation selection; each variant restricted to 0 <= SPD <
+        900
+      ntracks_range:
+      - 80
+      - 140
+      mc_acceptance: 0 <= original nspdhits <= 900 and 0 <= w <= 1000
+      samples:
+        data:
+          entries: 185673
+          negative_weight_entries: 30131
+          sum_weights: 146305.4778352103
+          sum_weights_squared: 158895.47259364327
+          pearson_r: 0.4773810097078506
+          mean_ntracks: 110.5512887490315
+          mean_nspdhits: 232.01810765136653
+          variance_ntracks: 290.52653994927425
+          variance_nspdhits: 4194.78561155974
+          covariance: 527.0028082813051
+          status: ok
+          delta_r_from_data: 0.0
+        mc:
+          entries: 155468
+          negative_weight_entries: 0
+          sum_weights: 81195.03948996474
+          sum_weights_squared: 52868.05266146013
+          pearson_r: 0.5834092289267079
+          mean_ntracks: 110.64410690132519
+          mean_nspdhits: 192.7647604997149
+          variance_ntracks: 289.0803609701436
+          variance_nspdhits: 2306.745729316098
+          covariance: 476.4117363253302
+          status: ok
+          delta_r_from_data: 0.1060282192188573
+        shifted:
+          entries: 155468
+          negative_weight_entries: 0
+          sum_weights: 81195.03948996474
+          sum_weights_squared: 52868.05266146013
+          pearson_r: 0.5800651641425442
+          mean_ntracks: 110.64410690132519
+          mean_nspdhits: 227.8147655180605
+          variance_ntracks: 289.0803609701436
+          variance_nspdhits: 2843.251666845833
+          covariance: 525.8885680193056
+          status: ok
+          delta_r_from_data: 0.10268415443469359
+    ntracks_140_200:
+      statistic: 'weighted Pearson: cov_w(x,y)/sqrt(var_w(x)*var_w(y))'
+      signed_weights: Use original signed data sWeights, not absolute weights; no
+        clipping of r
+      model: conditional_poisson
+      seed: 12345
+      data_weight: sw_sig
+      mc_weight: w
+      data_files:
+      - /home/afernez/lhcb-ntuples-gen/run2-JpsiK/fit/fit_results/JpsiK-26_10_17_02_01_35-std-fit-2016-L0DiMuon/fit.root
+      mc_files:
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--md.root
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--mu.root
+      tree: tree
+      selection: Same validation selection; each variant restricted to 0 <= SPD <
+        900
+      ntracks_range:
+      - 140
+      - 200
+      mc_acceptance: 0 <= original nspdhits <= 900 and 0 <= w <= 1000
+      samples:
+        data:
+          entries: 186512
+          negative_weight_entries: 38516
+          sum_weights: 135658.11719346617
+          sum_weights_squared: 150340.65872604784
+          pearson_r: 0.34609677212507334
+          mean_ntracks: 168.0356505357698
+          mean_nspdhits: 327.52336558671794
+          variance_ntracks: 295.6180164823358
+          variance_nspdhits: 5688.076713200276
+          covariance: 448.7926344187773
+          status: ok
+          delta_r_from_data: 0.0
+        mc:
+          entries: 108241
+          negative_weight_entries: 0
+          sum_weights: 75376.83584941177
+          sum_weights_squared: 65955.76582619369
+          pearson_r: 0.4852748830917003
+          mean_ntracks: 167.9507602361222
+          mean_nspdhits: 283.01622441420824
+          variance_ntracks: 294.9223982145651
+          variance_nspdhits: 2777.8902413222754
+          covariance: 439.237320045303
+          status: ok
+          delta_r_from_data: 0.13917811096662697
+        shifted:
+          entries: 108241
+          negative_weight_entries: 0
+          sum_weights: 75376.83584941177
+          sum_weights_squared: 65955.76582619369
+          pearson_r: 0.4823194625329202
+          mean_ntracks: 167.9507602361222
+          mean_nspdhits: 327.4416062209397
+          variance_ntracks: 294.9223982145651
+          variance_nspdhits: 3421.98591712041
+          covariance: 484.5379240125163
+          status: ok
+          delta_r_from_data: 0.13622269040784685
+    ntracks_200_250:
+      statistic: 'weighted Pearson: cov_w(x,y)/sqrt(var_w(x)*var_w(y))'
+      signed_weights: Use original signed data sWeights, not absolute weights; no
+        clipping of r
+      model: conditional_poisson
+      seed: 12345
+      data_weight: sw_sig
+      mc_weight: w
+      data_files:
+      - /home/afernez/lhcb-ntuples-gen/run2-JpsiK/fit/fit_results/JpsiK-26_10_17_02_01_35-std-fit-2016-L0DiMuon/fit.root
+      mc_files:
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--md.root
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--mu.root
+      tree: tree
+      selection: Same validation selection; each variant restricted to 0 <= SPD <
+        900
+      ntracks_range:
+      - 200
+      - 250
+      mc_acceptance: 0 <= original nspdhits <= 900 and 0 <= w <= 1000
+      samples:
+        data:
+          entries: 116012
+          negative_weight_entries: 27220
+          sum_weights: 79793.6591273349
+          sum_weights_squared: 89709.11158520723
+          pearson_r: 0.22753374152515207
+          mean_ntracks: 223.00223370027976
+          mean_nspdhits: 405.79425858439504
+          variance_ntracks: 206.59922602293983
+          variance_nspdhits: 7094.264262869901
+          covariance: 275.4633561285605
+          status: ok
+          delta_r_from_data: 0.0
+        mc:
+          entries: 45987
+          negative_weight_entries: 0
+          sum_weights: 44728.35885828686
+          sum_weights_squared: 51695.7850310288
+          pearson_r: 0.37642101243693854
+          mean_ntracks: 223.11314458007465
+          mean_nspdhits: 362.69159672187465
+          variance_ntracks: 207.61480730693802
+          variance_nspdhits: 2972.0842476132457
+          covariance: 295.6879175850848
+          status: ok
+          delta_r_from_data: 0.14888727091178647
+        shifted:
+          entries: 45987
+          negative_weight_entries: 0
+          sum_weights: 44728.35885828686
+          sum_weights_squared: 51695.7850310288
+          pearson_r: 0.3729507384815948
+          mean_ntracks: 223.11314458007465
+          mean_nspdhits: 415.41184838372163
+          variance_ntracks: 207.61480730693802
+          variance_nspdhits: 3674.3144378350285
+          covariance: 325.7382759225779
+          status: ok
+          delta_r_from_data: 0.14541699695644275
+    ntracks_250_inf:
+      statistic: 'weighted Pearson: cov_w(x,y)/sqrt(var_w(x)*var_w(y))'
+      signed_weights: Use original signed data sWeights, not absolute weights; no
+        clipping of r
+      model: conditional_poisson
+      seed: 12345
+      data_weight: sw_sig
+      mc_weight: w
+      data_files:
+      - /home/afernez/lhcb-ntuples-gen/run2-JpsiK/fit/fit_results/JpsiK-26_10_17_02_01_35-std-fit-2016-L0DiMuon/fit.root
+      mc_files:
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--md.root
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/JpsiK-mc/step2-L0DiMuonTOS/JpsiK--26_11_05--mc--12143001--2016--mu.root
+      tree: tree
+      selection: Same validation selection; each variant restricted to 0 <= SPD <
+        900
+      ntracks_range:
+      - 250
+      - null
+      mc_acceptance: 0 <= original nspdhits <= 900 and 0 <= w <= 1000
+      samples:
+        data:
+          entries: 236053
+          negative_weight_entries: 63305
+          sum_weights: 151299.57889845976
+          sum_weights_squared: 173238.31581698684
+          pearson_r: 0.6543715964846905
+          mean_ntracks: 353.69709879462584
+          mean_nspdhits: 551.8171177908903
+          variance_ntracks: 8667.944585048699
+          variance_nspdhits: 17892.17705580616
+          covariance: 8149.183493822504
+          status: ok
+          delta_r_from_data: 0.0
+        mc:
+          entries: 41729
+          negative_weight_entries: 0
+          sum_weights: 79212.41945032698
+          sum_weights_squared: 206455.57836919042
+          pearson_r: 0.8446749426239094
+          mean_ntracks: 342.24849957872823
+          mean_nspdhits: 515.3674565105316
+          variance_ntracks: 6618.59098002777
+          variance_nspdhits: 10866.520157170291
+          covariance: 7163.374020218214
+          status: ok
+          delta_r_from_data: 0.19030334613921895
+        shifted:
+          entries: 41549
+          negative_weight_entries: 0
+          sum_weights: 78414.70794175894
+          sum_weights_squared: 202337.32546589873
+          pearson_r: 0.8264730080275382
+          mean_ntracks: 339.4576932059056
+          mean_nspdhits: 580.177997244001
+          variance_ntracks: 5864.64282006667
+          variance_nspdhits: 12112.719503026086
+          covariance: 6965.788565464665
+          status: ok
+          delta_r_from_data: 0.17210141154284775
+  dstmunuFS:
+    inclusive:
+      statistic: 'weighted Pearson: cov_w(x,y)/sqrt(var_w(x)*var_w(y))'
+      signed_weights: Use original signed data sWeights, not absolute weights; no
+        clipping of r
+      model: conditional_poisson
+      seed: 12345
+      data_weight: unit weights
+      mc_weight: w
+      data_files:
+      - /home/afernez/rdx-run2-analysis-v2/ntuples/acadia_links/0.9.17-all_years/2016/data/data-std-MagDown/Dst--25_08_26--std--data--2016--md.root
+      - /home/afernez/rdx-run2-analysis-v2/ntuples/acadia_links/0.9.17-all_years/2016/data/data-std-MagUp/Dst--25_08_26--std--data--2016--mu.root
+      mc_files:
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/Dstlnu-mc/step2-notrigger/Dst--26_11_11--mc--11574021--2016--md.root
+      - /home/afernez/lhcb-ntuples-gen/ntuples/0.9.20-JpsiK_and_Dstlnu_fullsim_BinsRwgtr_fixed/Dstlnu-mc/step2-notrigger/Dst--26_11_11--mc--11574021--2016--mu.root
+      selection: Same Dstmunu validation cuts; each variant restricted to 0 <= SPD
+        < 450
+      data_tree: tree
+      mc_tree: tree
+      samples:
+        data:
+          entries: 232238
+          negative_weight_entries: 0
+          sum_weights: 232238.0
+          sum_weights_squared: 232238.0
+          pearson_r: 0.7295356341521468
+          mean_ntracks: 156.2827315081942
+          mean_nspdhits: 287.799352388498
+          variance_ntracks: 4317.428614466368
+          variance_nspdhits: 9033.91017069816
+          covariance: 4556.139119019363
+          status: ok
+          delta_r_from_data: 0.0
+        mc:
+          entries: 162976
+          negative_weight_entries: 0
+          sum_weights: 84937.15539822174
+          sum_weights_squared: 58830.739065953865
+          pearson_r: 0.8981092269625718
+          mean_ntracks: 164.74899715212672
+          mean_nspdhits: 269.5836139056781
+          variance_ntracks: 4325.242678781391
+          variance_nspdhits: 9851.337763991494
+          covariance: 5862.4884876880815
+          status: ok
+          delta_r_from_data: 0.16857359281042494
+        shifted:
+          entries: 152033
+          negative_weight_entries: 0
+          sum_weights: 74092.87929216905
+          sum_weights_squared: 46343.63606580113
+          pearson_r: 0.8770098943732793
+          mean_ntracks: 151.0728684404167
+          mean_nspdhits: 288.1209684216357
+          variance_ntracks: 3261.784940724208
+          variance_nspdhits: 9055.535623338257
+          covariance: 4766.38617747938
+          status: ok
+          delta_r_from_data: 0.1474742602211324

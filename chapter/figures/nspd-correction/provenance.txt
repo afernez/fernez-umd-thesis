@@ -1,0 +1,35 @@
+Conditional-Poisson study plots copied for thesis outline.
+Fit parameters match nominal 2016 production fit of 2026-11-05.
+Source YAML retained alongside figures; its validation metadata record selections/inputs.
+
+2016-fit.png
+  source: /home/afernez/lhcb-ntuples-gen/studies/nspd_correction/nspd_correction_results/JpsiK-26_12_02_23_38-fit-nspd-2016/nSPD_fit_conditional_poisson.png
+  sha256: 87326b9f9fb4b3064d77d61f25e2c927606fb3ff90342e68f10679c25a1ff5bd
+
+2016-jpsik-closure.png
+  source: /home/afernez/lhcb-ntuples-gen/studies/nspd_correction/nspd_correction_results/JpsiK-26_12_02_23_38-fit-nspd-2016/nSPD_validation_random_shift_conditional_poisson.png
+  sha256: a6f2bedc1867ac09ee4e062e75686bf51574c1c56eefebe0b8d43a644eefb57f
+
+2016-dstmunu-transfer.png
+  source: /home/afernez/lhcb-ntuples-gen/studies/nspd_correction/nspd_correction_results/JpsiK-26_12_02_23_38-fit-nspd-2016/nSPD_validation_dstmunuFS_random_shift_conditional_poisson.png
+  sha256: 4abfd8c5d0832b62669b9a7d21271e8cf2e6396257727cbbc39bfbfe68592ca5
+
+2016-jpsik-ntracks-0-80.png
+  source: /home/afernez/lhcb-ntuples-gen/studies/nspd_correction/nspd_correction_results/JpsiK-26_12_02_23_38-fit-nspd-2016/nSPD_validation_random_shift_nTracks_0_80_conditional_poisson.png
+  sha256: 54d964ac368a7d40e21e9a16a325637eff1ba01aeb339642264af62d6fec2223
+
+2016-jpsik-ntracks-80-140.png
+  source: /home/afernez/lhcb-ntuples-gen/studies/nspd_correction/nspd_correction_results/JpsiK-26_12_02_23_38-fit-nspd-2016/nSPD_validation_random_shift_nTracks_80_140_conditional_poisson.png
+  sha256: db5be6b42b3a6f2a60a99c96450072f394b205fe7be6905a7b56962e1558d6f9
+
+2016-jpsik-ntracks-140-200.png
+  source: /home/afernez/lhcb-ntuples-gen/studies/nspd_correction/nspd_correction_results/JpsiK-26_12_02_23_38-fit-nspd-2016/nSPD_validation_random_shift_nTracks_140_200_conditional_poisson.png
+  sha256: fb3f9fb7d886f471a18e161572c2d89b5ac49044c1351fad97677d1d3146c7b3
+
+2016-jpsik-ntracks-200-250.png
+  source: /home/afernez/lhcb-ntuples-gen/studies/nspd_correction/nspd_correction_results/JpsiK-26_12_02_23_38-fit-nspd-2016/nSPD_validation_random_shift_nTracks_200_250_conditional_poisson.png
+  sha256: a54a627dea598f1d30c99423863fe35ba3a9054d54711166073143fb6648d86b
+
+2016-jpsik-ntracks-250-inf.png
+  source: /home/afernez/lhcb-ntuples-gen/studies/nspd_correction/nspd_correction_results/JpsiK-26_12_02_23_38-fit-nspd-2016/nSPD_validation_random_shift_nTracks_250_inf_conditional_poisson.png
+  sha256: abda7c1320353f1da06478c4b1764b3d6d2e3a4229938a00a3a3a81ffc7f56e0
