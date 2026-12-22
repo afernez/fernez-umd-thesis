@@ -1,5 +1,7 @@
 \chapter{Correction and validation of simulation}\label{chap:mc-correct}
+TODO include a section about TO vs FS validation? \newline
 % Source correspondence: mc-correction: Correction and validation of the MC simulation
+The MC simulation is generated using imperfect knowledge of the underlying physics and real detector activity and responses, and there are multiple corrections using both improved theoretical inputs and various data reference samples that are critical to include in order to model the \rdx data samples well with our simulation. Before a fit is performed, the FFs are corrected using updated theoretical inputs (TODO: CLN is HQET?, ISGW2 is something else?, and all updated FFs use lattice+experimental resuls combined?) (Section \ref{subsection:wff}), track (TODO did you already define that "track" means "charged track" in detector section, and define types of tracks? and did you mention that all tracks used for reco are long tracks?) reconstruction efficiencies are corrected using tag-and-probe $J/\psi \to mu^+ mu^-$ data, and $B$ kinematics and occupancy are corrected using $B^+ \to J/\psi K^+$ data. The last correction includes a correction of the simulated number of SPD hits, which is 
 \begin{itemize}
 \item Form factors, tracking and production corrections, fitted cocktail, vertex resolution, final reweighting
 \item \textbf{References cited by Yipeng in the corresponding material:} \cite{Hammer,Bernlochner_2018,LHCb-PUB-2011-025,LHCb-DP-2013-002,splot,LHCb-ANA-2020-056}. Further suggested reading: \cite{SunThesis2023}.
@@ -26,7 +28,7 @@
 \subsection{Tracking efficiency}\label{subsection:wtrk}
 % Source correspondence: mc-correction: Tracking efficiency
 \begin{itemize}
-\item TODO
+\item TODO just for MC long tracks, or all?
 \item Describe data-to-simulation tracking corrections and treatment of slow pions.
 \item State calibration coverage, extrapolation choices, correlations between tracks, and the uncertainty propagation.
 \item \textbf{References cited by Yipeng in the corresponding material:} \cite{LHCb-PUB-2011-025,LHCb-DP-2013-002}.
